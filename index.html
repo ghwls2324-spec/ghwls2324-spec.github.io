@@ -152,6 +152,57 @@
       0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
       50% { transform: translate(-50%, -50%) scale(1.25); opacity: 0.85; }
     }
+    /* Animated working characters */
+    .worker-char {
+      position: absolute; transform: translate(-50%, -50%);
+      display: flex; flex-direction: column; align-items: center;
+      pointer-events: none; z-index: 3;
+    }
+    .char-bubble {
+      background: rgba(255, 255, 255, 0.94); color: var(--brown-dark);
+      border: 1px solid #e5d2ba; border-radius: 999px;
+      font-size: 9.5px; font-weight: 800; padding: 2px 6px;
+      white-space: nowrap; margin-bottom: 2px;
+      box-shadow: 0 2px 6px rgba(45, 28, 12, 0.14);
+    }
+    .char-avatar {
+      width: 26px; height: 26px; border-radius: 50%;
+      background: #fffaf2; border: 2px solid #fff;
+      box-shadow: 0 3px 8px rgba(45, 28, 12, 0.25);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px;
+    }
+    .motion-on .anim-type { animation: typeWork 0.9s ease-in-out infinite; }
+    .motion-on .anim-talk { animation: talkNod 1.4s ease-in-out infinite; }
+    .motion-on .anim-walk { animation: patrolWalk 4.5s ease-in-out infinite; }
+    .motion-on .anim-dog { animation: dogHop 1.1s ease-in-out infinite; }
+    .motion-on .char-bubble { animation: bubblePop 2.8s ease-in-out infinite; }
+    @keyframes typeWork {
+      0%, 100% { transform: translate(-50%, -50%) translateY(0) rotate(0deg); }
+      25% { transform: translate(-50%, -50%) translateY(-3px) rotate(-4deg); }
+      50% { transform: translate(-50%, -50%) translateY(0) rotate(3deg); }
+      75% { transform: translate(-50%, -50%) translateY(-2px) rotate(-2deg); }
+    }
+    @keyframes talkNod {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      40% { transform: translate(-50%, -50%) translateY(-4px) scale(1.06); }
+      70% { transform: translate(-50%, -50%) translateY(0) scale(0.98); }
+    }
+    @keyframes patrolWalk {
+      0%, 100% { transform: translate(-50%, -50%) translate(0px, 0px); }
+      25% { transform: translate(-50%, -50%) translate(12px, -4px); }
+      50% { transform: translate(-50%, -50%) translate(0px, 4px); }
+      75% { transform: translate(-50%, -50%) translate(-12px, -3px); }
+    }
+    @keyframes dogHop {
+      0%, 100% { transform: translate(-50%, -50%) translateY(0) rotate(0deg); }
+      35% { transform: translate(-50%, -50%) translateY(-5px) rotate(-6deg); }
+      65% { transform: translate(-50%, -50%) translateY(-2px) rotate(6deg); }
+    }
+    @keyframes bubblePop {
+      0%, 100% { opacity: 0.95; transform: translateY(0); }
+      50% { opacity: 0.72; transform: translateY(-2px); }
+    }
     /* Forms & Lists */
     .tab-pane { display: none; }
     .tab-pane.active { display: block; }
@@ -298,6 +349,44 @@
           <span class="status-dot" style="left: 39%; top: 61%;" title="인스타 마케팅팀"></span>
           <span class="status-dot" style="left: 59%; top: 61%;" title="브랜드 노출팀"></span>
           <span class="status-dot" style="left: 79%; top: 61%;" title="성과·트렌드팀"></span>
+
+          <!-- Working Characters -->
+          <div class="worker-char anim-talk" style="left: 49%; top: 32%;">
+            <div class="char-bubble">📋 총괄 검수</div>
+            <div class="char-avatar">👑</div>
+          </div>
+          <div class="worker-char anim-talk" style="left: 69%; top: 38%; animation-delay: 0.3s;">
+            <div class="char-bubble">💼 전략 검토</div>
+            <div class="char-avatar">🦁</div>
+          </div>
+          <div class="worker-char anim-talk" style="left: 82%; top: 41%; animation-delay: 0.7s;">
+            <div class="char-bubble">🛡️ 기준 점검</div>
+            <div class="char-avatar">🦉</div>
+          </div>
+          <div class="worker-char anim-walk" style="left: 22%; top: 39%;">
+            <div class="char-bubble">💬 안건 토론</div>
+            <div class="char-avatar">🐻</div>
+          </div>
+          <div class="worker-char anim-dog" style="left: 48.5%; top: 55%;">
+            <div class="char-bubble">🐾 멍멍!</div>
+            <div class="char-avatar">🐶</div>
+          </div>
+          <div class="worker-char anim-type" style="left: 18%; top: 77%;">
+            <div class="char-bubble">✍️ 원고 작성</div>
+            <div class="char-avatar">🐰</div>
+          </div>
+          <div class="worker-char anim-type" style="left: 39%; top: 77%; animation-delay: 0.25s;">
+            <div class="char-bubble">🎬 릴스 대본</div>
+            <div class="char-avatar">🐱</div>
+          </div>
+          <div class="worker-char anim-type" style="left: 59%; top: 77%; animation-delay: 0.5s;">
+            <div class="char-bubble">📣 노출 확인</div>
+            <div class="char-avatar">🦊</div>
+          </div>
+          <div class="worker-char anim-type" style="left: 79%; top: 77%; animation-delay: 0.75s;">
+            <div class="char-bubble">📊 지표 분석</div>
+            <div class="char-avatar">🐼</div>
+          </div>
         </div>
       </div>
 
