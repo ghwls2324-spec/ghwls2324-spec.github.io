@@ -266,10 +266,10 @@
           <button class="room-tag" style="left: 49%; top: 24%;" onclick="switchTab('ceo')">👑 총괄 대표실</button>
           <button class="room-tag" style="left: 76%; top: 31%;" onclick="switchTab('directors')">🛋️ 이사실</button>
           <button class="room-tag" style="left: 48.5%; top: 47%; background:rgba(255,248,235,0.96); border-color:#e5c391;" onclick="alert('🐶 멍멍! 오피스 마스코트 만복이(꼬똥 드 툴레아) 열심히 지키는 중이에요 🐾')">🐶 만복이 (꼬똥)</button>
-          <button class="room-tag" style="left: 19%; top: 69%;" onclick="switchTab('work')">✍️ 블로그팀</button>
-          <button class="room-tag" style="left: 39%; top: 69%;" onclick="switchTab('work')">📸 인스타팀</button>
-          <button class="room-tag" style="left: 59%; top: 69%;" onclick="switchTab('work')">📣 브랜드 노출팀</button>
-          <button class="room-tag" style="left: 79%; top: 69%;" onclick="switchTab('work')">📊 성과·트렌드팀</button>
+          <button class="room-tag" style="left: 19%; top: 69%;" onclick="switchToTeam('✍️ 블로그 마케팅팀')">✍️ 블로그팀</button>
+          <button class="room-tag" style="left: 39%; top: 69%;" onclick="switchToTeam('📸 인스타 마케팅팀')">📸 인스타팀</button>
+          <button class="room-tag" style="left: 59%; top: 69%;" onclick="switchToTeam('📣 브랜드 노출팀')">📣 브랜드 노출팀</button>
+          <button class="room-tag" style="left: 79%; top: 69%;" onclick="switchToTeam('📊 성과·트렌드팀')">📊 성과·트렌드팀</button>
 
           <span class="status-dot" style="left: 49%; top: 17%;" title="총괄 대표실"></span>
           <span class="status-dot" style="left: 76%; top: 22%;" title="이사실"></span>
@@ -385,17 +385,18 @@
     <section class="tab-pane" id="pane-work">
       <div class="card">
         <h3 style="margin:0 0 4px;">📋 팀별 작업실</h3>
-        <p class="hero-desc">담당 팀을 골라 할 일을 등록하고 완료 체크할 수 있어요.</p>
+        <p class="hero-desc">팀을 선택하면 해당 팀의 보고·기획 내용과 할 일만 따로 표시돼요.</p>
         <div style="margin-top:10px;">
-          <select id="taskTeamSelect">
+          <select id="taskTeamSelect" onchange="render()">
             <option value="✍️ 블로그 마케팅팀">✍️ 블로그 마케팅팀</option>
             <option value="📸 인스타 마케팅팀">📸 인스타 마케팅팀</option>
             <option value="📣 브랜드 노출팀">📣 브랜드 노출팀</option>
             <option value="📊 성과·트렌드팀">📊 성과·트렌드팀</option>
           </select>
         </div>
+        <div id="workTeamSummary" style="margin-top:10px; background:#fff; border:1px solid var(--border); border-radius:14px; padding:12px 13px; font-size:13px; line-height:1.55;"></div>
         <div class="input-row">
-          <input type="text" id="taskInput" placeholder="새 작업 입력 (예: 블로그 상위 노출 키워드 점검)" onkeydown="if(event.key==='Enter') addTask()" />
+          <input type="text" id="taskInput" placeholder="선택한 팀의 새 작업 입력..." onkeydown="if(event.key==='Enter') addTask()" />
           <button class="primary-btn" onclick="addTask()">등록</button>
         </div>
         <div class="list" id="taskList"></div>
@@ -640,9 +641,23 @@
             </div>`).join('')
         : '<p class="hero-desc" style="text-align:center;padding:16px 0;">아직 회의실 대화가 없어요.</p>';
 
+      const selectedTeam = document.getElementById('taskTeamSelect').value;
+      const teamKeyMap = {
+        '✍️ 블로그 마케팅팀': 'blog',
+        '📸 인스타 마케팅팀': 'insta',
+        '📣 브랜드 노출팀': 'brand',
+        '📊 성과·트렌드팀': 'trend'
+      };
+      const summaryBox = document.getElementById('workTeamSummary');
+      if (summaryBox && typeof teamReports !== 'undefined') {
+        const rep = teamReports[teamKeyMap[selectedTeam] || 'blog'];
+        summaryBox.innerHTML = `<div style="font-weight:800; margin-bottom:6px;">${rep.title}</div>${rep.html}`;
+      }
+
+      const filteredTasks = state.tasks.filter(t => t.team === selectedTeam);
       const taskList = document.getElementById('taskList');
-      taskList.innerHTML = state.tasks.length
-        ? state.tasks.map(t => `
+      taskList.innerHTML = filteredTasks.length
+        ? filteredTasks.map(t => `
             <div class="task-item">
               <div class="task-left">
                 <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask('${t.id}', ${!!t.done})" />
@@ -653,13 +668,19 @@
               </div>
               <button class="del-btn" onclick="deleteTask('${t.id}')">삭제</button>
             </div>`).join('')
-        : '<p class="hero-desc" style="text-align:center;padding:16px 0;">등록된 작업이 없어요.</p>';
+        : `<p class="hero-desc" style="text-align:center;padding:16px 0;">${escapeHtml(selectedTeam)}에 등록된 작업이 아직 없어요.</p>`;
     }
 
     // Tabs & Toggles
     function switchTab(tab) {
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
       document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === 'pane-' + tab));
+    }
+    function switchToTeam(teamName) {
+      const sel = document.getElementById('taskTeamSelect');
+      if (sel) sel.value = teamName;
+      switchTab('work');
+      render();
     }
     document.querySelectorAll('.nav-btn').forEach(btn => {
       btn.onclick = () => switchTab(btn.dataset.tab);
