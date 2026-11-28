@@ -347,10 +347,10 @@
           <button class="room-tag" style="left: 49%; top: 16%;" onclick="switchTab('ceo')">👑 총괄 대표실</button>
           <button class="room-tag" style="left: 77%; top: 19%;" onclick="switchTab('directors')">🛋️ 이사실</button>
           <button class="room-tag" style="left: 49%; top: 45%; background:rgba(255,248,235,0.96); border-color:#e5c391;" onclick="alert('🐶 멍멍! 오피스 마스코트 만복이(꼬똥 드 툴레아) 열심히 지키는 중이에요 🐾')">🐶 만복이 (꼬똥)</button>
-          <button class="room-tag" style="left: 16%; top: 61%;" onclick="switchToTeam('🔍 검색유입·블로그팀')">🔍 검색유입·블로그팀</button>
-          <button class="room-tag" style="left: 38%; top: 61%;" onclick="switchToTeam('🎬 릴스·인스타팀')">🎬 릴스·인스타팀</button>
-          <button class="room-tag" style="left: 61%; top: 61%;" onclick="switchToTeam('📍 지역플레이스·브랜드팀')">📍 지역플레이스·브랜드팀</button>
-          <button class="room-tag" style="left: 84%; top: 61%;" onclick="switchToTeam('📈 전환분석·트렌드팀')">📈 전환분석·트렌드팀</button>
+          <button class="room-tag" style="left: 16%; top: 61%;" onclick="switchToTeam('✍️ 블로그 랩')">✍️ 블로그 랩</button>
+          <button class="room-tag" style="left: 38%; top: 61%;" onclick="switchToTeam('🎬 인스타 스튜디오')">🎬 인스타 스튜디오</button>
+          <button class="room-tag" style="left: 61%; top: 61%;" onclick="switchToTeam('📍 플레이스 팀')">📍 플레이스 팀</button>
+          <button class="room-tag" style="left: 84%; top: 61%;" onclick="switchToTeam('📈 그로스 랩')">📈 그로스 랩</button>
 
           <!-- Working Characters (Human Staff + Manbok) -->
           <div class="worker-char anim-talk" style="left: 49%; top: 30%;">
@@ -397,24 +397,24 @@
         <p class="hero-desc" style="margin-bottom:10px;">팀을 누르면 11/28 점검 결과와 12월 실현 가능 목표를 바로 볼 수 있어요.</p>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
           <button onclick="showReport('blog')" style="text-align:left; cursor:pointer; background:#faf4eb; border:1px solid var(--border); border-radius:14px; padding:10px 12px;">
-            <div style="font-weight:800; font-size:13px;">🔍 검색유입·블로그팀</div>
+            <div style="font-weight:800; font-size:13px;">✍️ 블로그 랩</div>
             <div style="font-size:11.5px; color:var(--muted); margin-top:3px;">12월: 주2회 발행·방문자30↑·문의5건</div>
           </button>
           <button onclick="showReport('insta')" style="text-align:left; cursor:pointer; background:#faf4eb; border:1px solid var(--border); border-radius:14px; padding:10px 12px;">
-            <div style="font-weight:800; font-size:13px;">🎬 릴스·인스타팀</div>
+            <div style="font-weight:800; font-size:13px;">🎬 인스타 스튜디오</div>
             <div style="font-size:11.5px; color:var(--muted); margin-top:3px;">12월: 주2회 릴스·링크클릭 15건</div>
           </button>
           <button onclick="showReport('brand')" style="text-align:left; cursor:pointer; background:#faf4eb; border:1px solid var(--border); border-radius:14px; padding:10px 12px;">
-            <div style="font-weight:800; font-size:13px;">📍 지역플레이스·브랜드팀</div>
+            <div style="font-weight:800; font-size:13px;">📍 플레이스 팀</div>
             <div style="font-size:11.5px; color:var(--muted); margin-top:3px;">12월: 톡톡·리뷰10건·Top3 진입</div>
           </button>
           <button onclick="showReport('trend')" style="text-align:left; cursor:pointer; background:#faf4eb; border:1px solid var(--border); border-radius:14px; padding:10px 12px;">
-            <div style="font-weight:800; font-size:13px;">📈 전환분석·트렌드팀</div>
+            <div style="font-weight:800; font-size:13px;">📈 그로스 랩</div>
             <div style="font-size:11.5px; color:var(--muted); margin-top:3px;">12월: 유입경로 100%집계·소개3건</div>
           </button>
         </div>
         <div id="teamReportBox" style="margin-top:10px; background:#fff; border:1px solid var(--border); border-radius:14px; padding:12px 13px; font-size:13px; line-height:1.55;">
-          <div style="font-weight:800; margin-bottom:6px;" id="repTitle">🔍 검색유입·블로그팀 보고</div>
+          <div style="font-weight:800; margin-bottom:6px;" id="repTitle">✍️ 블로그 랩 보고</div>
           <div id="repBody"></div>
         </div>
       </div>
@@ -500,10 +500,10 @@
         <p class="hero-desc">팀을 선택하면 해당 팀의 보고·기획 내용과 할 일만 따로 표시돼요.</p>
         <div style="margin-top:10px;">
           <select id="taskTeamSelect" onchange="render()">
-            <option value="🔍 검색유입·블로그팀">🔍 검색유입·블로그팀</option>
-            <option value="🎬 릴스·인스타팀">🎬 릴스·인스타팀</option>
-            <option value="📍 지역플레이스·브랜드팀">📍 지역플레이스·브랜드팀</option>
-            <option value="📈 전환분석·트렌드팀">📈 전환분석·트렌드팀</option>
+            <option value="✍️ 블로그 랩">✍️ 블로그 랩</option>
+            <option value="🎬 인스타 스튜디오">🎬 인스타 스튜디오</option>
+            <option value="📍 플레이스 팀">📍 플레이스 팀</option>
+            <option value="📈 그로스 랩">📈 그로스 랩</option>
           </select>
         </div>
         <div id="workTeamSummary" style="margin-top:10px; background:#fff; border:1px solid var(--border); border-radius:14px; padding:12px 13px; font-size:13px; line-height:1.55;"></div>
@@ -766,10 +766,10 @@
 
       const selectedTeam = document.getElementById('taskTeamSelect').value;
       const teamKeyMap = {
-        '🔍 검색유입·블로그팀': 'blog',
-        '🎬 릴스·인스타팀': 'insta',
-        '📍 지역플레이스·브랜드팀': 'brand',
-        '📈 전환분석·트렌드팀': 'trend'
+        '✍️ 블로그 랩': 'blog',
+        '🎬 인스타 스튜디오': 'insta',
+        '📍 플레이스 팀': 'brand',
+        '📈 그로스 랩': 'trend'
       };
       const summaryBox = document.getElementById('workTeamSummary');
       if (summaryBox && typeof teamReports !== 'undefined') {
@@ -1112,7 +1112,7 @@
 
     const teamReports = {
       blog: {
-        title: '🔍 검색유입·블로그팀 상세 보고 (bbakbbakmonster)',
+        title: '✍️ 블로그 랩 상세 보고 (bbakbbakmonster)',
         html: `
           <div style="background:#fff7e6; border:1px solid #f0d7a7; border-radius:10px; padding:8px 10px; margin-bottom:8px;"><b>🎯 12월 실현 가능 목표:</b> 주 2회(총 8편) 정보성·비포애프터 포스팅 발행으로 일평균 방문자 30명↑ &amp; 블로그 경유 견적 문의 월 5건 달성</div>
           <div style="margin-bottom:8px;"><b>✅ 강점 (프리미엄 신뢰도 최상)</b><br>
@@ -1131,7 +1131,7 @@
           </div>`
       },
       insta: {
-        title: '🎬 릴스·인스타팀 상세 보고 (@bbakbbakmonster)',
+        title: '🎬 인스타 스튜디오 상세 보고 (@bbakbbakmonster)',
         html: `
           <div style="background:#fff7e6; border:1px solid #f0d7a7; border-radius:10px; padding:8px 10px; margin-bottom:8px;"><b>🎯 12월 실현 가능 목표:</b> 주 2회(총 8편) 릴스 업로드 재개 및 프로필 견적 링크 클릭 전환 월 15건 달성</div>
           <div style="margin-bottom:8px;"><b>✅ 강점</b><br>
@@ -1154,7 +1154,7 @@
           </div>`
       },
       brand: {
-        title: '📍 지역플레이스·브랜드팀 상세 보고 (창원·부산 프리미엄)',
+        title: '📍 플레이스 팀 상세 보고 (창원·부산 프리미엄)',
         html: `
           <div style="background:#fff7e6; border:1px solid #f0d7a7; border-radius:10px; padding:8px 10px; margin-bottom:8px;"><b>🎯 12월 실현 가능 목표:</b> 네이버 플레이스 '톡톡' 활성화 및 포토리뷰 10건 이상 추가 확보로 '창원·진해 입주청소' 플레이스 Top 3 진입</div>
           <div style="margin-bottom:8px;"><b>✅ 강점</b><br>
@@ -1166,7 +1166,7 @@
           • 네이버 스마트플레이스 '톡톡' 활성화</div>`
       },
       trend: {
-        title: '📈 전환분석·트렌드팀 상세 보고',
+        title: '📈 그로스 랩 상세 보고',
         html: `
           <div style="background:#fff7e6; border:1px solid #f0d7a7; border-radius:10px; padding:8px 10px; margin-bottom:8px;"><b>🎯 12월 실현 가능 목표:</b> 견적 문의 시 유입 경로(블로그·인스타·플레이스·소개) 100% 집계 및 재시공·지인 소개 3건 이상 창출</div>
           <div style="margin-bottom:8px;"><b>✅ 강점</b><br>
@@ -1185,14 +1185,14 @@
       document.getElementById('repBody').innerHTML = r.html;
     }
 
-    if (!state.tasks.length && !localStorage.getItem('office_seeded_v2')) {
+    if (!state.tasks.length && !localStorage.getItem('office_seeded_v3')) {
       state.tasks = [
-        { id: 'seed1', team: '📍 지역플레이스·브랜드팀', title: '네이버 플레이스 톡톡 활성화 및 포토리뷰 10건 확보 추진', owner: '👨‍💻 지역플레이스·브랜드팀', done: false, ts: Date.now() },
-        { id: 'seed2', team: '🔍 검색유입·블로그팀', title: '12월 주 2회 정보형+시공 비포애프터 포스팅 발행(총 8편)', owner: '👩‍💻 검색유입·블로그팀', done: false, ts: Date.now() - 1000 },
-        { id: 'seed3', team: '📈 전환분석·트렌드팀', title: '견적 문의 유입 경로 100% 집계 및 재시공·소개 3건 창출', owner: '👩‍🔬 전환분석·트렌드팀', done: false, ts: Date.now() - 2000 },
-        { id: 'seed4', team: '🎬 릴스·인스타팀', title: '12월 주 2회 릴스 업로드 재개 및 링크 클릭 15건 달성', owner: '🧑‍🎨 릴스·인스타팀', done: false, ts: Date.now() - 3000 }
+        { id: 'seed1', team: '📍 플레이스 팀', title: '네이버 플레이스 톡톡 활성화 및 포토리뷰 10건 확보 추진', owner: '👨‍💻 플레이스 팀', done: false, ts: Date.now() },
+        { id: 'seed2', team: '✍️ 블로그 랩', title: '12월 주 2회 정보형+시공 비포애프터 포스팅 발행(총 8편)', owner: '👩‍💻 블로그 랩', done: false, ts: Date.now() - 1000 },
+        { id: 'seed3', team: '📈 그로스 랩', title: '견적 문의 유입 경로 100% 집계 및 재시공·소개 3건 창출', owner: '👩‍🔬 그로스 랩', done: false, ts: Date.now() - 2000 },
+        { id: 'seed4', team: '🎬 인스타 스튜디오', title: '12월 주 2회 릴스 업로드 재개 및 링크 클릭 15건 달성', owner: '🧑‍🎨 인스타 스튜디오', done: false, ts: Date.now() - 3000 }
       ];
-      localStorage.setItem('office_seeded_v2', '1');
+      localStorage.setItem('office_seeded_v3', '1');
       localStorage.setItem('office_state', JSON.stringify(state));
     }
 
