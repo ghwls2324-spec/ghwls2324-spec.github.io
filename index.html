@@ -410,7 +410,7 @@
           </button>
           <button onclick="showReport('trend')" style="text-align:left; cursor:pointer; background:#faf4eb; border:1px solid var(--border); border-radius:14px; padding:10px 12px;">
             <div style="font-weight:800; font-size:13px;">📈 그로스 랩</div>
-            <div style="font-size:11.5px; color:var(--muted); margin-top:3px;">12월: 유입경로 100%집계·소개3건</div>
+            <div style="font-size:11.5px; color:var(--muted); margin-top:3px;">12월: 55건 확정률·스레드·AI유입</div>
           </button>
         </div>
         <div id="teamReportBox" style="margin-top:10px; background:#fff; border:1px solid var(--border); border-radius:14px; padding:12px 13px; font-size:13px; line-height:1.55;">
@@ -1154,27 +1154,26 @@
 • 특이사항 (반려동물, 비염/신생아, 확장·시스템에어컨 등)`
       },
       growth_utm: {
-        badge: '📈 그로스 랩 · 유입 추적 개선 초안',
-        title: '견적 신청서 유입 경로 선택지 & 월간 집계표 초안',
-        body: `[개선 포인트]
-블로그·인스타·플레이스 중 어디서 실제 예약이 나오는지 숫자로 잡혀야, 다음 달에 힘 실을 채널을 정확히 고를 수 있습니다.
+        badge: '📈 그로스 랩 · 청진기 실측 데이터 분석안',
+        title: '최근 30일 문의 55건 실측 기반 12월 채널·전환 액션 플랜',
+        body: `[청진기 파트너 30일 실측 데이터 (총 55건)]
+• 인스타그램: 18건 (33%) — 1위 유입 채널
+• 네이버 블로그: 17건 (31%) — 공식 블로그(bbakbbakmonster) 9건 + 외부 후기/카페 8건
+• 직접 접속: 12건 (22%) — URL 직접 입력·저장 링크·지인 전달 추정
+• 네이버 (검색·메인): 3건 (5%)
+• 스레드: 3건 (5%) — 인스타+스레드 합산 21건(38%)
+• 카카오톡: 2건 (4%) — 카톡 공유 유입
+• AI 검색 유입: 0건
 
----
-[1. bbakbbak.co.kr 견적 신청서에 추가할 선택 항목]
-질문: 빡빡몬스터를 어디서 처음 보셨나요? (1개 선택)
-□ 네이버 블로그 (시공 후기·정보글)
-□ 인스타그램 (릴스·피드)
-□ 네이버 검색 / 네이버 지도(플레이스)
-□ 지인·입주민 소개
-□ 기타 (카페·검색 등)
+[핵심 진단 3가지]
+1. 문의 수 자체는 이미 하루 한 집 케파(월 25~30건) 대비 약 2배(55건) 들어오고 있습니다. 이제는 '단순 문의 수'보다 '확정률(예약 성사율)과 고객 퀄리티'가 매출을 가릅니다.
+2. 인스타가 12일간 멈춰 있었는데도 전체 문의 1위(33%)입니다. 스레드(5%)까지 합치면 38%라, 릴스·스레드 루틴을 재개하면 가장 빠르게 반응이 옵니다.
+3. 블로그 17건 중 공식 블로그가 9건(절반 이상)이고, 외부 후기·카페가 8건입니다. 자발적 후기(직접접속+카톡 포함)가 살아 있다는 증거입니다.
 
-[2. 링크별 추적 파라미터(UTM) 표준화]
-• 블로그용 링크: https://bbakbbak.co.kr/?utm_source=naver_blog&utm_medium=post#sg-inquiry
-• 인스타 프로필용: https://bbakbbak.co.kr/?utm_source=instagram&utm_medium=bio#sg-inquiry
-• 플레이스용: https://bbakbbak.co.kr/?utm_source=naver_place&utm_medium=profile#sg-inquiry
-
-[3. 월간 간단 집계표 항목]
-채널별 [문의 건수] / [예약 확정 건수] / [전환율(%)] / [소개 발생 건수]`
+[12월 실행 액션 3가지]
+① 채널별 '문의 → 예약 확정' 메모만 간단히 기록해 실제 계약률이 가장 높은 1등 채널 판별
+② 인스타+스레드 연계 업로드 (릴스 1편 올릴 때 스레드에 현장 짧은 한 줄+링크 함께 발행)
+③ AI 검색(0건) 대비: bbakbbak.co.kr·블로그에 '창원·부산 입주청소 기준/지역/소요시간' Q&A형 문장 강화`
       },
       growth_cta: {
         badge: '📈 그로스 랩 · 전 채널 공통 CTA 초안',
@@ -1301,17 +1300,20 @@
           </div>`
       },
       trend: {
-        title: '📈 그로스 랩 상세 보고',
+        title: '📈 그로스 랩 상세 보고 (최근 30일 55건 실측 기반)',
         html: `
-          <div style="background:#fff7e6; border:1px solid #f0d7a7; border-radius:10px; padding:8px 10px; margin-bottom:8px;"><b>🎯 12월 실현 가능 목표:</b> 견적 문의 시 유입 경로(블로그·인스타·플레이스·소개) 100% 집계 및 재시공·지인 소개 3건 이상 창출</div>
-          <div style="margin-bottom:8px;"><b>✅ 강점</b><br>
-          • 공식 홈페이지(bbakbbak.co.kr)를 중심으로 블로그·인스타·플레이스 유입을 모을 기반이 갖춰져 있어요.</div>
-          <div style="margin-bottom:8px;"><b>⚠️ 문제점</b><br>
-          • <b>유입 경로 미분리:</b> 고객이 블로그·인스타·플레이스 중 어디서 왔는지 구분이 없으면 집중할 채널 판단이 어려워요.</div>
-          <div><b>📝 전환·소개 개선 초안 (클릭하면 복붙용 초안 보기)</b>
+          <div style="background:#fff7e6; border:1px solid #f0d7a7; border-radius:10px; padding:8px 10px; margin-bottom:8px;"><b>🎯 12월 실현 가능 목표:</b> 청진기 유입 55건 기준 채널별 실제 예약 확정률 집계 · 인스타/스레드(38%) 연계 강화 · AI 검색 첫 유입 1건↑ 창출</div>
+          <div style="margin-bottom:8px;"><b>✅ 실측 강점 (최근 30일 문의 55건)</b><br>
+          • <b>유입 1위 인스타(18건·33%) + 스레드(3건·5%):</b> 합산 38%로 SNS 유입력이 매우 강해요.<br>
+          • <b>블로그(17건·31%):</b> 공식 블로그(bbakbbakmonster) 9건 + 외부 후기/카페 8건으로 균형이 좋아요.<br>
+          • <b>직접 접속(12건·22%) + 카톡(2건·4%):</b> 지인 공유·브랜드 재방문이 실제로 일어나고 있어요.</div>
+          <div style="margin-bottom:8px;"><b>⚠️ 핵심 과제</b><br>
+          • <b>확정률 관리:</b> 하루 한 집 케파(월 25~30건) 대비 문의 55건이 들어오므로, 채널별 '실제 예약 확정률'과 일정 매칭률이 핵심이에요.<br>
+          • <b>AI 검색 0건:</b> 아직 AI 검색 유입은 0건이라 지역·기준 Q&amp;A 구조화가 필요해요.</div>
+          <div><b>📝 전환·성장 액션 초안 (클릭하면 초안 보기)</b>
             <div class="draft-list">
-              <button class="draft-btn" onclick="openDraftModal('growth_utm')"><span>1. <b>[유입 추적]</b> 견적 신청서 '유입 경로' 선택지 &amp; UTM 표준안</span><span class="draft-badge">초안 보기</span></button>
-              <button class="draft-btn" onclick="openDraftModal('growth_cta')"><span>2. <b>[공통 CTA]</b> 블로그·인스타 하단 견적 문의 고정 블록 초안</span><span class="draft-badge">초안 보기</span></button>
+              <button class="draft-btn" onclick="openDraftModal('growth_utm')"><span>1. <b>[실측 분석]</b> 30일 55건 기반 12월 채널·확정률 액션 플랜</span><span class="draft-badge">초안 보기</span></button>
+              <button class="draft-btn" onclick="openDraftModal('growth_cta')"><span>2. <b>[공통 CTA]</b> 블로그·인스타·스레드 하단 문의 고정 블록</span><span class="draft-badge">초안 보기</span></button>
               <button class="draft-btn" onclick="openDraftModal('growth_care')"><span>3. <b>[소개 루프]</b> 시공 1주일 뒤 케어 팁 &amp; 지인 소개 카톡 초안</span><span class="draft-badge">초안 보기</span></button>
             </div>
           </div>`
